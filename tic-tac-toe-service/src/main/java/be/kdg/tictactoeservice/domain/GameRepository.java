@@ -1,7 +1,6 @@
 package be.kdg.tictactoeservice.domain;
 
 import org.jmolecules.ddd.annotation.Repository;
-
 import java.util.Optional;
 import java.util.UUID;
 
