@@ -1,4 +1,4 @@
-package com.example.tictactoeservice;
+package be.kdg.tictactoeservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

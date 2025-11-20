@@ -1,4 +1,4 @@
-package com.example.tictactoeservice.domain;
+package be.kdg.tictactoeservice.domain;
 
 public enum GameStatus {
     FIRST_PLAYER_WIN,
