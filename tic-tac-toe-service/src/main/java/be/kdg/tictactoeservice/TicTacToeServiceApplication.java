@@ -1,4 +1,4 @@
-package com.example.tictactoeservice;
+package be.kdg.tictactoeservice;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
