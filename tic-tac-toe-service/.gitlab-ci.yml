@@ -1,0 +1,8 @@
+stages:
+  - compile
+
+
+compile-job:
+  stage: compile
+  script:
+    -

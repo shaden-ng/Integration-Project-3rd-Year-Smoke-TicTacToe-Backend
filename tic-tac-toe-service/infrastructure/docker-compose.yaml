@@ -1,6 +1,20 @@
 name: tictactoe
 
 services:
+  reverse_proxy:
+    image: nginx:1.27-alpine
+    container_name: reverse-proxy
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    tty: true
+    depends_on:
+      - frontend
+      - backend
+
+
   app_postgres:
     image: postgres:17.6-alpine
     restart: always
