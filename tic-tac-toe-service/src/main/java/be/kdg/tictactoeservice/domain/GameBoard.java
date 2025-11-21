@@ -1,5 +1,6 @@
 package be.kdg.tictactoeservice.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GameBoard {
@@ -14,4 +15,14 @@ public class GameBoard {
     public void checkWin(){
 
     }
+
+    public GameBoard() {
+        this.squares = new ArrayList<>();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                squares.add(new Square(row, col));
+            }
+        }
+    }
+
 }

@@ -6,6 +6,6 @@ import java.util.UUID;
 
 @Repository
 public interface GameRepository {
-    Game save(Game game);
+    void save(Game game);
     Optional<Game> findById(UUID id);
 }

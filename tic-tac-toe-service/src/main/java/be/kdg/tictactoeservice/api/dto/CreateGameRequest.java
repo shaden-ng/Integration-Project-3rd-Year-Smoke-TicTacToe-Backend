@@ -1,11 +1,13 @@
 package be.kdg.tictactoeservice.api.dto;
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.UUID;
+
 public record CreateGameRequest(
         @NotBlank(message = "player1Id is required")
-        String player1Id,
+        UUID player1Id,
 
-        String player2Id
+        UUID player2Id
 ) {
 
     public CreateGameRequest {

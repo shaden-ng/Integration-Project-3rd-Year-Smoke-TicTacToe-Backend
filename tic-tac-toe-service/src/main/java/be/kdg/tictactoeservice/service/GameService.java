@@ -5,6 +5,8 @@ import be.kdg.tictactoeservice.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @Transactional
 public class GameService {
@@ -14,13 +16,15 @@ public class GameService {
         this.gameRepository = gameRepository;
     }
 
-    @Transactional
-    public Game createGame(String player1Id, String player2Id) {
+
+    public Game createGame(UUID player1Id, UUID player2Id) {
 
         Game game = new Game(player1Id, player2Id);
 
-        //eventPublisher.publishGameStarted(savedGame);
+        //eventPublisher.publishGameStarted(savedGame); later
 
-        return gameRepository.save(game);
+        gameRepository.save(game);
+
+        return game;
     }
 }
