@@ -1,5 +1,8 @@
 package be.kdg.tictactoeservice.domain;
 
+import lombok.Getter;
+
+@Getter
 public class Square {
     private int row;
     private int column;
@@ -14,7 +17,5 @@ public class Square {
     public boolean isEmpty() {
         return this.symbol == Symbol.EMPTY;
     }
-
-
 
 }

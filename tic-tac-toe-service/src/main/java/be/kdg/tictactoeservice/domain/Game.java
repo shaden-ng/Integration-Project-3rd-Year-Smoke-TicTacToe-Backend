@@ -14,7 +14,7 @@ public class Game {
     private int maxMove; // take gameboard.size * 2
     private UUID player1Id;
     private UUID player2Id;
-    private String currentTurn;
+    private Symbol currentTurn;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
@@ -31,7 +31,7 @@ public class Game {
         this.player2Id = player2Id;
         this.gameBoard = new GameBoard();
         this.gameStatus = GameStatus.IN_PROGRESS;
-        this.currentTurn = player1Id.toString();
+        this.currentTurn = Symbol.X;
         this.startTime = LocalDateTime.now();
     }
 

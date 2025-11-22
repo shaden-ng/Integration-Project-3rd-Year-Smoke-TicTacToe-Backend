@@ -3,6 +3,7 @@ package be.kdg.tictactoeservice.api.dto;
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameBoard;
 import be.kdg.tictactoeservice.domain.GameStatus;
+import be.kdg.tictactoeservice.domain.Symbol;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -11,7 +12,7 @@ public record GameDto(
         UUID id,
         UUID player1,
         UUID player2,
-        String currentTurn,
+        Symbol currentTurn,
         GameStatus status,
         GameBoard board,
         LocalDateTime startTime

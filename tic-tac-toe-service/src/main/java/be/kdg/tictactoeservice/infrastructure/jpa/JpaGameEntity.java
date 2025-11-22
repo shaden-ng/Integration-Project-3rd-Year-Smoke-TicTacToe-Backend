@@ -2,6 +2,7 @@ package be.kdg.tictactoeservice.infrastructure.jpa;
 
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameStatus;
+import be.kdg.tictactoeservice.domain.Symbol;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -22,10 +23,10 @@ public class JpaGameEntity {
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private GameStatus status;
+    private GameStatus gameStatus;
 
     @Column(nullable = false)
-    private String currentTurn;
+    private Symbol currentTurn;
 
     @Column(nullable = false)
     private LocalDateTime startTime;
@@ -39,12 +40,12 @@ public class JpaGameEntity {
     public JpaGameEntity() {
 
     }
-    public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, GameStatus status,
-                         String currentTurn, LocalDateTime startTime, String boardState) {
+    public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, GameStatus gameStatus,
+                         Symbol currentTurn, LocalDateTime startTime, String boardState) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
-        this.status = status;
+        this.gameStatus = gameStatus;
         this.currentTurn = currentTurn;
         this.startTime = startTime;
         this.boardState = boardState;
@@ -74,8 +75,8 @@ public class JpaGameEntity {
 
         Game game = new Game(player1Id, player2Id);
 
-        if (status != game.getGameStatus()) {
-            game.changeGameStatus(status);
+        if (gameStatus != game.getGameStatus()) {
+            game.changeGameStatus(gameStatus);
         }
 
         return game;

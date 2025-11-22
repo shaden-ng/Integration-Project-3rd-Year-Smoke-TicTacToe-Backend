@@ -6,6 +6,7 @@ import be.kdg.tictactoeservice.infrastructure.jpa.JpaGameEntity;
 import be.kdg.tictactoeservice.infrastructure.jpa.JpaGameRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,6 +30,14 @@ public class DbGameRepository implements GameRepository {
     public Optional<Game> findById(UUID id) {
         return this.jpaGameRepository.findById(id)
                 .map(JpaGameEntity::toDomain);
+    }
+
+    @Override
+    public List<Game> findAll() {
+        return jpaGameRepository.findAll()
+                .stream()
+                .map(JpaGameEntity::toDomain)
+                .toList();
     }
 
 }

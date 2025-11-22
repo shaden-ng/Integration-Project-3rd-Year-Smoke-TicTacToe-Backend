@@ -25,4 +25,8 @@ public class GameBoard {
         }
     }
 
+    public List<Square> getSquares() {
+        return squares;
+    }
+
 }

@@ -5,6 +5,7 @@ import be.kdg.tictactoeservice.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -21,10 +22,22 @@ public class GameService {
 
         Game game = new Game(player1Id, player2Id);
 
+        // TODO: publish event to RabbitMQ
         //eventPublisher.publishGameStarted(savedGame); later
 
         gameRepository.save(game);
 
         return game;
     }
+
+    //TODO later gameId probably with custom exception?
+    public Game findById(UUID gameId) {
+        return gameRepository.findById(gameId)
+                .orElseThrow();
+    }
+
+    public List<Game> findAll() {
+        return gameRepository.findAll();
+    }
+
 }

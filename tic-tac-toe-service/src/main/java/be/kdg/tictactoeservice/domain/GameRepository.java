@@ -1,6 +1,8 @@
 package be.kdg.tictactoeservice.domain;
 
 import org.jmolecules.ddd.annotation.Repository;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -8,4 +10,6 @@ import java.util.UUID;
 public interface GameRepository {
     void save(Game game);
     Optional<Game> findById(UUID id);
+
+    List<Game> findAll();
 }
