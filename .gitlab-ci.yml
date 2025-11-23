@@ -9,7 +9,8 @@ compile-job:
   stage: compile
   image: $GRADLE_IMAGE_NAME
   script:
-    - ./gradle compileJava
+    - chmod +x gradlew
+    - ./gradlew compileJava
 
 test-job:
   stage: test
@@ -24,4 +25,4 @@ test-job:
       junit:
         - build/test-results/test/*.html #TODO might need tweaking for individual dirs
   script:
-    - ./gradle test
+    - ./gradlew test
