@@ -24,6 +24,8 @@ test-job:
   artifacts:
     reports:
       junit:
-        - tic-tac-toe-service/build/test-results/test/*.html #TODO might need tweaking for individual directories
+        - build/test-results/test/*.html #TODO might need tweaking for individual directories
   script:
+    - cd tic-tac-toe-service
+    - chmod +x gradlew
     - ./gradlew test
