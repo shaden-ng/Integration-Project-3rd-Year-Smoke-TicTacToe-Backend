@@ -3,7 +3,7 @@ stages:
   - test
 
 variables:
-  GRADLE_IMAGE_NAME: gradle:9.2.1-jdk-alpine
+  GRADLE_IMAGE_NAME: gradle:8.14.3-jdk-alpine
 
 compile-job:
   stage: compile
