@@ -10,7 +10,8 @@ compile-job:
   image: $GRADLE_IMAGE_NAME
   script:
     - cd tic-tac-toe-service
-    - ./gradle compileJava
+    - chmod +x gradlew
+    - ./gradlew compileJava
 
 test-job:
   stage: test
