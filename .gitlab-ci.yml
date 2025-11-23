@@ -24,6 +24,6 @@ test-job:
   artifacts:
     reports:
       junit:
-        - build/test-results/test/*.html #TODO might need tweaking for individual dirs
+        - build/test-results/test/*.html #TODO might need tweaking for individual directories
   script:
     - ./gradle test
