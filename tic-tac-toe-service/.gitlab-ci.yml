@@ -1,8 +1,15 @@
 stages:
   - compile
-
+  - test
 
 compile-job:
   stage: compile
+  image: gradle:9.2.1-jdk-alpine
   script:
-    -
+    - ./gradlew compileJava
+
+test-job:
+  stage: test
+  image: gradle:9.2.1-jdk-alpine
+  script:
+    - ./gradlew test
