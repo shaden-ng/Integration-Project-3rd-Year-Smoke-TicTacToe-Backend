@@ -2,6 +2,9 @@ package be.kdg.tictactoeservice.service;
 
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameRepository;
+import be.kdg.tictactoeservice.messaging.GameEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,19 +14,22 @@ import java.util.UUID;
 @Service
 @Transactional
 public class GameService {
+    private static final Logger logger = LoggerFactory.getLogger(GameService.class);
     private final GameRepository gameRepository;
+    private final GameEventPublisher eventPublisher;
 
-    public GameService(GameRepository gameRepository) {
+    public GameService(GameRepository gameRepository, GameEventPublisher eventPublisher) {
         this.gameRepository = gameRepository;
+        this.eventPublisher = eventPublisher;
     }
-
 
     public Game createGame(UUID player1Id, UUID player2Id) {
 
         Game game = new Game(player1Id, player2Id);
 
-        // TODO: publish event to RabbitMQ
-        //eventPublisher.publishGameStarted(savedGame); later
+        eventPublisher.publishGameStarted(game);
+
+        logger.info("A tic-tac-toe game has started with id={}", game.getId());
 
         gameRepository.save(game);
 
