@@ -1,12 +1,13 @@
 package be.kdg.tictactoeservice.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 
 @Getter
 public class Square {
-    private int row;
-    private int column;
-    private Symbol symbol;
+    private final int row;
+    private final int column;
+    private final Symbol symbol;
 
     public Square(int row, int column) {
         this.row = row;
@@ -14,6 +15,7 @@ public class Square {
         this.symbol = Symbol.EMPTY;
     }
 
+    @JsonIgnore
     public boolean isEmpty() {
         return this.symbol == Symbol.EMPTY;
     }
