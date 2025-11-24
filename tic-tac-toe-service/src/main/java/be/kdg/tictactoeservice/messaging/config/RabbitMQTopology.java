@@ -14,5 +14,7 @@ public class RabbitMQTopology {
         return new TopicExchange(EXCHANGE_NAME);
     }
 
+    public static final String TIC_TAC_TOE_GAME_STARTED = "tic-tac-toe.game.started";
+
 
 }

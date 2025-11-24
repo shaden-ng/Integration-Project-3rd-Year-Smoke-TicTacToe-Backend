@@ -1,16 +1,49 @@
 package be.kdg.tictactoeservice.service;
 
+import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameRepository;
+import be.kdg.tictactoeservice.messaging.GameEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional
 public class GameService {
+    private static final Logger logger = LoggerFactory.getLogger(GameService.class);
     private final GameRepository gameRepository;
+    private final GameEventPublisher eventPublisher;
 
-    public GameService(GameRepository gameRepository) {
+    public GameService(GameRepository gameRepository, GameEventPublisher eventPublisher) {
         this.gameRepository = gameRepository;
+        this.eventPublisher = eventPublisher;
+    }
+
+    public Game createGame(UUID player1Id, UUID player2Id) {
+
+        Game game = new Game(player1Id, player2Id);
+
+        eventPublisher.publishGameStarted(game);
+
+        logger.info("A tic-tac-toe game has started with id={}", game.getId());
+
+        gameRepository.save(game);
+
+        return game;
+    }
+
+    //TODO later gameId probably with custom exception?
+    public Game findById(UUID gameId) {
+        return gameRepository.findById(gameId)
+                .orElseThrow();
+    }
+
+    public List<Game> findAll() {
+        return gameRepository.findAll();
     }
 
 }
