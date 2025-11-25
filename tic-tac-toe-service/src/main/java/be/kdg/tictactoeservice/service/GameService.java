@@ -36,6 +36,19 @@ public class GameService {
         return game;
     }
 
+    public Game makeMove(UUID gameId, UUID playerId, int row, int col) {
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> new IllegalArgumentException("Game with ID " + gameId + " not found"));
+
+        game.play(playerId, row, col);
+
+        gameRepository.save(game);
+
+        // TODO: publish event to RabbitMQ
+
+        return game;
+    }
+
     //TODO later gameId probably with custom exception?
     public Game findById(UUID gameId) {
         return gameRepository.findById(gameId)

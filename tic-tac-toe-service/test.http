@@ -24,6 +24,16 @@ Accept: application/json
 ### Get a created game
 GET http://localhost:8080/api/games/{{gameId}}
 
+### Play a game by placing a symbol on a square
+POST http://localhost:8080/api/games/{{gameId}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "playerId": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f71e",
+  "row": 0,
+  "column": 2
+}
 
 
 

@@ -2,8 +2,10 @@ package be.kdg.tictactoeservice.api;
 
 import be.kdg.tictactoeservice.api.dto.CreateGameDto;
 import be.kdg.tictactoeservice.api.dto.GameDto;
+import be.kdg.tictactoeservice.api.dto.MakeMoveRequest;
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.service.GameService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -45,6 +47,22 @@ public class GameController {
                 .toList();
 
         return ResponseEntity.ok(gameDtos);
+    }
+
+    @PostMapping("/{gameId}/moves")
+    public ResponseEntity<GameDto> makeMove(
+            @PathVariable UUID gameId,
+            @Valid @RequestBody MakeMoveRequest request) {
+
+        final Game game = gameService.makeMove(
+                gameId,
+                request.playerId(),
+                request.row(),
+                request.column()
+        );
+
+        final GameDto dto = GameDto.from(game);
+        return ResponseEntity.ok(dto);
     }
 
 }
