@@ -39,7 +39,7 @@ test-job:
 
 package-job:
   stage: package
-  image: gradle:8.14.3-jdk17
+  image: gradle:8.14.3-jdk21
   services:
     - docker:27-dind
   variables:
