@@ -1,6 +1,7 @@
 stages:
   - compile
   - test
+  - package
 
 variables:
   GRADLE_IMAGE_NAME: gradle:8.14.3-jdk-alpine
@@ -12,6 +13,9 @@ compile-job:
     - cd tic-tac-toe-service
     - chmod +x gradlew
     - ./gradlew compileJava
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE ==  $CI_COMMIT_BRANCH
 
 test-job:
   stage: test
@@ -24,8 +28,21 @@ test-job:
   artifacts:
     reports:
       junit:
-        - build/test-results/test/*.html #TODO might need tweaking for individual directories
+        - build/test-results/test/*.xml #TODO might need tweaking for individual directories
   script:
     - cd tic-tac-toe-service
     - chmod +x gradlew
     - ./gradlew test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE ==  $CI_COMMIT_BRANCH
+
+package:
+  stage: package
+  script:
+    - cd tic-tac-toe-service
+    - chmod +x gradlew
+    - ./gradlew bootBuildImage # TODO more than build
+  rules:
+    - if: #TODO set rule (maybe only run when tag is pushed)
+    -

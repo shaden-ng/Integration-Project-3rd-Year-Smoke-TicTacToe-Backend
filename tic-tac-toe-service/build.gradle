@@ -37,3 +37,8 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+bootBuildImage {
+    builder = "paketobuildpacks/builder:base"
+    runImage = "paketobuildpacks/run:base-cnb"
+}
