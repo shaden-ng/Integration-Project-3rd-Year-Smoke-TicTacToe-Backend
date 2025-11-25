@@ -37,9 +37,9 @@ test-job:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE ==  $CI_COMMIT_BRANCH
 
-package:
+package-job:
   stage: package
-  image: docker:27
+  image: $GRADLE_IMAGE_NAME
   services:
     - docker:27-dind
   variables:
