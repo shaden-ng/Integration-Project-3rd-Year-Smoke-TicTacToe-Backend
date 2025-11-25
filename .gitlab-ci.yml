@@ -28,7 +28,7 @@ test-job:
   artifacts:
     reports:
       junit:
-        - build/test-results/test/*.xml
+        - tic-tac-toe-service/build/test-results/test/*.xml # TODO maybe needs adjusting for more than 1 tests
   script:
     - cd tic-tac-toe-service
     - chmod +x gradlew
