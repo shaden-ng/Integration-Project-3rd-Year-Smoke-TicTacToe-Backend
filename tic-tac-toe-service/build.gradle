@@ -40,5 +40,5 @@ tasks.named('test') {
 
 bootBuildImage {
     builder = "paketobuildpacks/builder-jammy-base:latest"
-    runImage = "paketobuildpacks/run:base-cnb"
+//    runImage = "paketobuildpacks/run:base-cnb"
 }
