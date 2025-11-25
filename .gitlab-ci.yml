@@ -45,6 +45,8 @@ package-job:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
+  before_script:
+     - apt-get update && apt-get install -y docker.io
   script:
     - cd tic-tac-toe-service
     - chmod +x gradlew
