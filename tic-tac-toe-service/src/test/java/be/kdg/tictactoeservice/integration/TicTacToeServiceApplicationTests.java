@@ -1,5 +1,6 @@
 package be.kdg.tictactoeservice.integration;
 
+import be.kdg.tictactoeservice.TestContainerConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
