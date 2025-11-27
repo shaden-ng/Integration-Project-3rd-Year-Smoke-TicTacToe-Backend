@@ -35,8 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
-
-### Infrastructure ##
-/infrastructure/postgresql/
-/infrastructure/rabbitmq/
 /infrastructure/idp_mysql_data/
+/infrastructure/rabbitmq/
+/infrastructure/postgresql/
+/infrastructure/rabbitmq/data/
