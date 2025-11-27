@@ -4,6 +4,7 @@ import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameStatus;
 import be.kdg.tictactoeservice.domain.Symbol;
 import jakarta.persistence.*;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -31,6 +32,7 @@ public class JpaGameEntity {
     @Column(nullable = false)
     private LocalDateTime startTime;
 
+    @Setter
     @Column
     private LocalDateTime endTime;
 
@@ -53,8 +55,7 @@ public class JpaGameEntity {
 
     public static JpaGameEntity fromDomain(Game game) {
 
-        //TODO Maybe with an encode methode we can use a stringubilder to return state of board
-        String boardState = "[]";
+        String boardState = game.getGameBoard().encodeBoardState();
 
         JpaGameEntity entity = new JpaGameEntity(
                 game.getId(),
@@ -72,17 +73,16 @@ public class JpaGameEntity {
     }
 
     public Game toDomain() {
-
-        Game game = new Game(player1Id, player2Id);
-
-        if (gameStatus != game.getGameStatus()) {
-            game.changeGameStatus(gameStatus);
-        }
-
-        return game;
+        return new Game(
+                id,
+                player1Id,
+                player2Id,
+                gameStatus,
+                currentTurn,
+                startTime,
+                endTime,
+                boardState
+                );
     }
 
-    public void setEndTime(LocalDateTime endTime) {
-        this.endTime = endTime;
-    }
 }

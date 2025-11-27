@@ -89,5 +89,37 @@ public class GameBoard {
         return true;
     }
 
+    public String encodeBoardState() {
+        StringBuilder sb = new StringBuilder(BOARD_SIZE * BOARD_SIZE);
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                Symbol symbol = squares[row][col].getSymbol();
+                sb.append(symbol == Symbol.X ? 'X' :
+                        symbol == Symbol.O ? 'O' : '-');
+            }
+        }
+        return sb.toString();
+    }
+
+    public void decodeBoardState(String boardState) {
+        if (boardState == null || boardState.length() != BOARD_SIZE * BOARD_SIZE) {
+            throw new IllegalArgumentException("Invalid board state");
+        }
+
+        int index = 0;
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                Symbol symbol = switch (boardState.charAt(index++)) {
+                    case 'X' -> Symbol.X;
+                    case 'O' -> Symbol.O;
+                    case '-' -> Symbol.EMPTY;
+                    default -> throw new IllegalArgumentException("Invalid symbol at position " + (index - 1));
+                };
+                if (symbol != Symbol.EMPTY) {
+                    squares[row][col].setSymbol(symbol);
+                }
+            }
+        }
+    }
 
 }

@@ -1,5 +1,6 @@
 package be.kdg.tictactoeservice.domain;
 
+import be.kdg.tictactoeservice.domain.exceptions.SquareAlreadyUsedException;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 
@@ -17,7 +18,7 @@ public class Square {
 
     public void setSymbol(Symbol symbol) {
         if (!isEmpty()) {
-            throw new IllegalStateException("Square already has been used");
+            throw new SquareAlreadyUsedException();
         }
         if (symbol == Symbol.EMPTY) {
             throw new IllegalArgumentException("Cannot set symbol to EMPTY (only X or O)");

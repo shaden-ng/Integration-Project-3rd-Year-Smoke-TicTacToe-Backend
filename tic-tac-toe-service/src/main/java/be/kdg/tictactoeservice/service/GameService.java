@@ -2,12 +2,12 @@ package be.kdg.tictactoeservice.service;
 
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameRepository;
+import be.kdg.tictactoeservice.domain.exceptions.GameNotFoundException;
 import be.kdg.tictactoeservice.messaging.GameEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.UUID;
 
@@ -38,7 +38,7 @@ public class GameService {
 
     public Game makeMove(UUID gameId, UUID playerId, int row, int col) {
         Game game = gameRepository.findById(gameId)
-                .orElseThrow(() -> new IllegalArgumentException("Game with ID " + gameId + " not found"));
+                .orElseThrow(() -> new GameNotFoundException(gameId));
 
         game.play(playerId, row, col);
 
