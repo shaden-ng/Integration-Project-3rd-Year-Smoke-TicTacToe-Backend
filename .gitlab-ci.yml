@@ -10,7 +10,6 @@ compile-job:
   stage: compile
   image: $GRADLE_IMAGE_NAME
   script:
-    - cd tic-tac-toe-service
     - chmod +x gradlew
     - ./gradlew compileJava
   rules:
@@ -28,9 +27,8 @@ test-job:
   artifacts:
     reports:
       junit:
-        - tic-tac-toe-service/build/test-results/test/*.xml # TODO maybe needs adjusting for more than 1 tests
+        - build/test-results/test/*.xml
   script:
-    - cd tic-tac-toe-service
     - chmod +x gradlew
     - ./gradlew test
   rules:
@@ -48,7 +46,6 @@ package-job:
   before_script:
      - apt-get update && apt-get install -y docker.io
   script:
-    - cd tic-tac-toe-service
     - chmod +x gradlew
     - ./gradlew bootBuildImage --imageName $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
