@@ -1,1 +1,2 @@
-create schema if not exists tictactoe;
+create schema tictactoe;
+create schema gameplatform;

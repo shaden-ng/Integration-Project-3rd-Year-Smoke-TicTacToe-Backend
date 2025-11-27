@@ -1,4 +1,4 @@
-name: tictactoe
+name: game-platform
 
 services:
   app_postgres:
