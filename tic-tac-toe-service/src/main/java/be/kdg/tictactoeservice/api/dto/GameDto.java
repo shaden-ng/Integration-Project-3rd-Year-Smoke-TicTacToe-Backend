@@ -1,7 +1,6 @@
 package be.kdg.tictactoeservice.api.dto;
 
 import be.kdg.tictactoeservice.domain.Game;
-import be.kdg.tictactoeservice.domain.GameBoard;
 import be.kdg.tictactoeservice.domain.GameStatus;
 import be.kdg.tictactoeservice.domain.Symbol;
 
@@ -14,18 +13,20 @@ public record GameDto(
         UUID player2,
         Symbol currentTurn,
         GameStatus status,
-        GameBoard board,
-        LocalDateTime startTime
+        BoardDto board,
+        LocalDateTime startTime,
+        LocalDateTime endTime
 ) {
     public static GameDto from(Game game) {
         return new GameDto(
-            game.getId(),
-            game.getPlayer1Id(),
-            game.getPlayer2Id() != null ? game.getPlayer2Id() : null,
-            game.getCurrentTurn(),
-            game.getGameStatus(),
-            game.getGameBoard(),
-            game.getStartTime()
+                game.getId(),
+                game.getPlayer1Id(),
+                game.getPlayer2Id() != null ? game.getPlayer2Id() : null,
+                game.getCurrentTurn(),
+                game.getGameStatus(),
+                BoardDto.from(game.getGameBoard()),
+                game.getStartTime(),
+                game.getEndTime()
         );
     }
 }

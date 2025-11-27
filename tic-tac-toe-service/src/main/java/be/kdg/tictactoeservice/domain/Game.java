@@ -1,10 +1,13 @@
 package be.kdg.tictactoeservice.domain;
 
+import be.kdg.tictactoeservice.domain.exceptions.PlayerNotInGameException;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Setter
 @Getter
 public class Game {
 
@@ -35,7 +38,62 @@ public class Game {
         this.startTime = LocalDateTime.now();
     }
 
-    public void play(){
+    public Game(UUID id, UUID player1Id, UUID player2Id, GameStatus gameStatus,
+         Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState) {
+        this.id = id;
+        this.player1Id = player1Id;
+        this.player2Id = player2Id;
+        this.gameStatus = gameStatus;
+        this.currentTurn = currentTurn;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.gameBoard = new GameBoard();
+        this.gameBoard.decodeBoardState(boardState);
+    }
+
+    public boolean canPlay() {
+        return player2Id != null && gameStatus == GameStatus.IN_PROGRESS;
+    }
+
+    public void play(UUID playerId, int row, int col){
+
+        if (!canPlay()) {
+            throw new IllegalStateException("Cannot play: " +
+                    (player2Id == null ? "waiting for second player" : "game is finished"));
+        }
+
+        Symbol playerSymbol = getPlayerSymbol(playerId);
+
+        if (playerSymbol != currentTurn) {
+            throw new IllegalStateException("It's not your turn");
+        }
+
+        gameBoard.placeSymbol(row, col, playerSymbol);
+
+        updateGameStatus(playerSymbol);
+
+        //will change turn
+        if (gameStatus == GameStatus.IN_PROGRESS) {
+
+            if (currentTurn == Symbol.X) {
+                currentTurn = Symbol.O;
+            } else {
+                currentTurn = Symbol.X;
+            }
+        }
+
+    }
+
+    private void updateGameStatus(Symbol lastPlayed) {
+        if (gameBoard.checkWin(lastPlayed)) {
+            if (lastPlayed == Symbol.X) {
+                changeGameStatus(GameStatus.FIRST_PLAYER_WIN);
+            } else {
+                changeGameStatus(GameStatus.SECOND_PLAYER_WIN);
+            }
+        } else if (gameBoard.isFull()) {
+            changeGameStatus(GameStatus.DRAW);
+        }
     }
 
     public void changeGameStatus(GameStatus newGameStatus) {
@@ -44,4 +102,14 @@ public class Game {
             this.endTime = LocalDateTime.now();
         }
     }
+
+    private Symbol getPlayerSymbol(UUID playerId) {
+        if (player1Id.equals(playerId)) {
+            return Symbol.X;
+        } else if (player2Id.equals(playerId)) {
+            return Symbol.O;
+        }
+        throw new PlayerNotInGameException();
+    }
+
 }

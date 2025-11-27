@@ -21,9 +21,23 @@ Accept: application/json
   "player2Id": "fc7fb3ef-2c4d-46e6-acd5-1cc930dca581"
 }
 
+> {%
+    client.global.set("gameId", response.body['id']);
+%}
+
 ### Get a created game
 GET http://localhost:8080/api/games/{{gameId}}
 
+### Play a game by placing a symbol on a square
+POST http://localhost:8080/api/games/{{gameId}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "playerId": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f72e",
+  "row": 2,
+  "column": 2
+}
 
 
 
