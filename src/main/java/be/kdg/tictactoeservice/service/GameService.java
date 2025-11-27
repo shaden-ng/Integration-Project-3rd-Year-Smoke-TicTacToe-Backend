@@ -49,10 +49,9 @@ public class GameService {
         return game;
     }
 
-    //TODO later gameId probably with custom exception?
     public Game findById(UUID gameId) {
         return gameRepository.findById(gameId)
-                .orElseThrow();
+                .orElseThrow(() -> new GameNotFoundException(gameId));
     }
 
     public List<Game> findAll() {
