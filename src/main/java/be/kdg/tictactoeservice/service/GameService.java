@@ -5,6 +5,7 @@ import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameRepository;
 import be.kdg.tictactoeservice.domain.Symbol;
+import be.kdg.tictactoeservice.domain.GameStatus;
 import be.kdg.tictactoeservice.domain.exceptions.GameNotFoundException;
 import be.kdg.tictactoeservice.messaging.GameEventPublisher;
 import org.slf4j.Logger;
@@ -66,6 +67,16 @@ public class GameService {
         return gameRepository.findAll();
     }
 
+    public Game cancelGame(UUID gameId) {
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> new GameNotFoundException(gameId));
+
+        if (game.getGameStatus() == GameStatus.IN_PROGRESS) {
+            game.changeGameStatus(GameStatus.CANCELLED);
+            gameRepository.save(game);
+        }
+        return game;
+    }
     public Game makeAiMove(UUID gameId) {
 
         Game game = gameRepository.findById(gameId)

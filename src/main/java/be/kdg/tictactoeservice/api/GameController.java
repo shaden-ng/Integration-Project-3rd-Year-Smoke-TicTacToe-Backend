@@ -72,4 +72,11 @@ public class GameController {
         return ResponseEntity.ok(dto);
     }
 
+    @PostMapping("/{gameId}/cancel")
+    public ResponseEntity<GameDto> cancelGame(@PathVariable UUID gameId) {
+        Game game = gameService.cancelGame(gameId);
+        GameDto dto = GameDto.from(game);
+        return ResponseEntity.ok(dto);
+    }
+
 }

@@ -1,0 +1,10 @@
+### Play a game by placing a symbol on a square
+POST http://localhost:8080/api/games/52d9ef98-b538-4489-90c5-908aad639b16/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "playerId": "77bfd72e-e1ed-486b-9382-6c72cd9ff3ec",
+  "row": 0,
+  "column": 2
+}
