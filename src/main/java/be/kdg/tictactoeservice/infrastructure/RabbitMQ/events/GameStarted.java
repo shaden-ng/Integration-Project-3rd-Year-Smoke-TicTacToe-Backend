@@ -1,4 +1,4 @@
-package be.kdg.tictactoeservice.messaging.events;
+package be.kdg.tictactoeservice.infrastructure.RabbitMQ.events;
 
 import be.kdg.tictactoeservice.domain.GameStatus;
 

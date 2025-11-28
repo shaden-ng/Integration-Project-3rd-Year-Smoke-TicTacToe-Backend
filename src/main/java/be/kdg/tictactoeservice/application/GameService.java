@@ -1,4 +1,4 @@
-package be.kdg.tictactoeservice.service;
+package be.kdg.tictactoeservice.application;
 
 import be.kdg.tictactoeservice.api.dto.AiPlayerRequest;
 import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;
@@ -7,7 +7,7 @@ import be.kdg.tictactoeservice.domain.GameRepository;
 import be.kdg.tictactoeservice.domain.Symbol;
 import be.kdg.tictactoeservice.domain.GameStatus;
 import be.kdg.tictactoeservice.domain.exceptions.GameNotFoundException;
-import be.kdg.tictactoeservice.messaging.GameEventPublisher;
+import be.kdg.tictactoeservice.infrastructure.RabbitMQ.GameEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

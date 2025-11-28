@@ -4,7 +4,7 @@ import be.kdg.tictactoeservice.api.dto.CreateGameDto;
 import be.kdg.tictactoeservice.api.dto.GameDto;
 import be.kdg.tictactoeservice.api.dto.MakeMoveRequest;
 import be.kdg.tictactoeservice.domain.Game;
-import be.kdg.tictactoeservice.service.GameService;
+import be.kdg.tictactoeservice.application.GameService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

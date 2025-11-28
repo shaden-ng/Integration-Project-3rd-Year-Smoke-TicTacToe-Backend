@@ -1,14 +1,14 @@
-package be.kdg.tictactoeservice.messaging;
+package be.kdg.tictactoeservice.infrastructure.RabbitMQ;
 
 import be.kdg.tictactoeservice.domain.Game;
-import be.kdg.tictactoeservice.messaging.config.RabbitMQTopology;
-import be.kdg.tictactoeservice.messaging.events.GameStarted;
+import be.kdg.tictactoeservice.infrastructure.RabbitMQ.config.RabbitMQTopology;
+import be.kdg.tictactoeservice.infrastructure.RabbitMQ.events.GameStarted;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 
-import static be.kdg.tictactoeservice.messaging.config.RabbitMQTopology.TIC_TAC_TOE_GAME_STARTED;
+import static be.kdg.tictactoeservice.infrastructure.RabbitMQ.config.RabbitMQTopology.TIC_TAC_TOE_GAME_STARTED;
 
 @Service
 public class GameEventPublisher {

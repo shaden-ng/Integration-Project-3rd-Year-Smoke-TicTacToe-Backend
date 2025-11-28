@@ -1,7 +1,7 @@
 package be.kdg.tictactoeservice.integration;
 
 import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;
-import be.kdg.tictactoeservice.service.AiPlayerServiceClient;
+import be.kdg.tictactoeservice.application.AiPlayerServiceClient;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;

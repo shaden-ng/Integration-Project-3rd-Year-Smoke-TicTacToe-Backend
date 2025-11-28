@@ -1,4 +1,4 @@
-package be.kdg.tictactoeservice.service;
+package be.kdg.tictactoeservice.application;
 
 import be.kdg.tictactoeservice.api.dto.AiPlayerRequest;
 import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;

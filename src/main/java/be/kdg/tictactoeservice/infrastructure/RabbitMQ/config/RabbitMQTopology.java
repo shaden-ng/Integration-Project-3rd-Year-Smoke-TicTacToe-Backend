@@ -1,4 +1,4 @@
-package be.kdg.tictactoeservice.messaging.config;
+package be.kdg.tictactoeservice.infrastructure.RabbitMQ.config;
 
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.context.annotation.Bean;

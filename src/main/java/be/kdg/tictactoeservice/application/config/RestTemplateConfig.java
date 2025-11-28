@@ -1,4 +1,4 @@
-package be.kdg.tictactoeservice.config;
+package be.kdg.tictactoeservice.application.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
