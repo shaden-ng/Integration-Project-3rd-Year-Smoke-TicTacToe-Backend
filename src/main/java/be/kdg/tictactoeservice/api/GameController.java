@@ -65,4 +65,11 @@ public class GameController {
         return ResponseEntity.ok(dto);
     }
 
+    @PostMapping("/{gameId}/ai-move")
+    public ResponseEntity<GameDto> makeAiMove(@PathVariable UUID gameId) {
+        final Game game = gameService.makeAiMove(gameId);
+        final GameDto dto = GameDto.from(game);
+        return ResponseEntity.ok(dto);
+    }
+
 }
