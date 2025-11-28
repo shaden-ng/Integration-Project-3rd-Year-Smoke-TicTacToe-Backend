@@ -44,11 +44,6 @@ public class AiPlayerServiceClient {
                     AiPlayerResponse.class
             );
 
-            if (response != null) {
-                logger.info("Received AI move: row={}, col={}, status={}",
-                        response.row(), response.col(), response.gameStatus());
-            }
-
             return response;
         } catch (Exception e) {
             logger.error("Error calling AI service: {}", e.getMessage(), e);
