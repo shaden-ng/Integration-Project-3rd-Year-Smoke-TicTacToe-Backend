@@ -1,7 +1,10 @@
 package be.kdg.tictactoeservice.service;
 
+import be.kdg.tictactoeservice.api.dto.AiPlayerRequest;
+import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameRepository;
+import be.kdg.tictactoeservice.domain.Symbol;
 import be.kdg.tictactoeservice.domain.exceptions.GameNotFoundException;
 import be.kdg.tictactoeservice.messaging.GameEventPublisher;
 import org.slf4j.Logger;
@@ -17,10 +20,15 @@ public class GameService {
     private static final Logger logger = LoggerFactory.getLogger(GameService.class);
     private final GameRepository gameRepository;
     private final GameEventPublisher eventPublisher;
+    private final AiPlayerServiceClient aiPlayerServiceClient;
 
-    public GameService(GameRepository gameRepository, GameEventPublisher eventPublisher) {
+    public GameService(
+            GameRepository gameRepository,
+            GameEventPublisher eventPublisher,
+            AiPlayerServiceClient aiPlayerServiceClient) {
         this.gameRepository = gameRepository;
         this.eventPublisher = eventPublisher;
+        this.aiPlayerServiceClient = aiPlayerServiceClient;
     }
 
     public Game createGame(UUID player1Id, UUID player2Id) {
@@ -58,4 +66,24 @@ public class GameService {
         return gameRepository.findAll();
     }
 
+    public Game makeAiMove(UUID gameId) {
+
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> new GameNotFoundException(gameId));
+
+        Symbol aiSymbol = Symbol.O;
+        UUID aiPlayerId = game.getPlayer2Id();
+
+        logger.info("AI move for the game {} is being requested and it has this symbol: {}", gameId, aiSymbol);
+
+        AiPlayerRequest aiRequest = AiPlayerRequest.fromGame(game, aiSymbol);
+        AiPlayerResponse aiResponse = aiPlayerServiceClient.getAiMove(aiRequest);
+
+        logger.info("AI made this move: ({}, {})", aiResponse.row(), aiResponse.col());
+
+        game.play(aiPlayerId, aiResponse.row(), aiResponse.col());
+        gameRepository.save(game);
+
+        return game;
+    }
 }

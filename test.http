@@ -35,9 +35,12 @@ Accept: application/json
 
 {
   "playerId": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f72e",
-  "row": 2,
-  "column": 2
+  "row": 0,
+  "column": 0
 }
+
+### Let ai make a move
+POST http://localhost:8080/api/games/{{gameId}}/ai-move
 
 
 
