@@ -1,4 +1,4 @@
-name: game-platform
+name: tic-tac-toe
 
 services:
 #  frontend: TODO

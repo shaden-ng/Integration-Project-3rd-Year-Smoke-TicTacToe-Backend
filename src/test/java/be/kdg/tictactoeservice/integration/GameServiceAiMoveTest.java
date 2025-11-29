@@ -59,7 +59,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         ArgumentCaptor<AiPlayerRequest> requestCaptor = ArgumentCaptor.forClass(AiPlayerRequest.class);
 
@@ -85,7 +85,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         // When
         Game updatedGame = gameService.makeAiMove(gameId);
@@ -103,7 +103,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         // When
         gameService.makeAiMove(gameId);
@@ -136,7 +136,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         // When
         Game updatedGame = gameService.makeAiMove(gameId);
@@ -155,7 +155,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         // When - AI (O) makes first move
         Game afterFirstAiMove = gameService.makeAiMove(gameId);
@@ -178,7 +178,7 @@ class GameServiceAiMoveTest {
         
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(2, 2));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",2, 2));
 
         ArgumentCaptor<AiPlayerRequest> requestCaptor = ArgumentCaptor.forClass(AiPlayerRequest.class);
 
@@ -204,7 +204,7 @@ class GameServiceAiMoveTest {
 
         when(gameRepository.findById(gameId)).thenReturn(Optional.of(game));
         when(aiPlayerServiceClient.getAiMove(any(AiPlayerRequest.class)))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         ArgumentCaptor<AiPlayerRequest> requestCaptor = ArgumentCaptor.forClass(AiPlayerRequest.class);
 

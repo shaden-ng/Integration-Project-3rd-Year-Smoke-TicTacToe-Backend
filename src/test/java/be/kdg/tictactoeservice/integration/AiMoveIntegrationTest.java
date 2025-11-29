@@ -102,7 +102,7 @@ class AiMoveIntegrationTest {
 
         // Mock AI response - AI service decides where to play (we just mock any valid response)
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         // When & Then - AI makes move
         given()
@@ -170,7 +170,7 @@ class AiMoveIntegrationTest {
 
         // Mock AI deciding to play at (0, 0)
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(0, 0));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",0, 0));
 
         // When & Then - Verify AI's chosen move is placed
         given()
@@ -224,7 +224,7 @@ class AiMoveIntegrationTest {
 
         // Mock AI response
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(0, 0));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",0, 0));
 
         // When & Then - AI moves, turn should go back to X
         given()
@@ -273,7 +273,7 @@ class AiMoveIntegrationTest {
 
         // AI (O) responds - mocking AI's decision
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         given()
                 .post("/{gameId}/ai-move", gameId)
@@ -297,7 +297,7 @@ class AiMoveIntegrationTest {
 
         // AI (O) responds again - mocking AI's next decision
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(2, 2));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",2, 2));
 
         // When & Then - Verify all moves are correctly placed
         given()
@@ -348,7 +348,7 @@ class AiMoveIntegrationTest {
 
         // Mock AI service response - AI decides where to play
         when(aiPlayerServiceClient.getAiMove(any()))
-                .thenReturn(new AiPlayerResponse(1, 1));
+                .thenReturn(new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",1, 1));
 
         given()
                 .post("/{gameId}/ai-move", gameId)

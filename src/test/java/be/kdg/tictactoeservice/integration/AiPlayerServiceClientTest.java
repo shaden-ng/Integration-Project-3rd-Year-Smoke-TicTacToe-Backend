@@ -51,7 +51,7 @@ class AiPlayerServiceClientTest {
                 "O"
         );
 
-        AiPlayerResponse expectedResponse = new AiPlayerResponse(0, 1);
+        AiPlayerResponse expectedResponse = new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",0, 1);
 
         when(restTemplate.postForObject(
                 eq(AI_SERVICE_URL + "/ai-player/move"),
@@ -79,7 +79,7 @@ class AiPlayerServiceClientTest {
                 "O"
         );
 
-        AiPlayerResponse response = new AiPlayerResponse(0, 0);
+        AiPlayerResponse response = new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",0, 0);
 
         ArgumentCaptor<HttpEntity> entityCaptor = ArgumentCaptor.forClass(HttpEntity.class);
 
@@ -133,7 +133,7 @@ class AiPlayerServiceClientTest {
                 "O"
         );
 
-        AiPlayerResponse response = new AiPlayerResponse(0, 0);
+        AiPlayerResponse response = new AiPlayerResponse("TICTACTOE", "IN_PROGRESS",0, 0);
 
         when(restTemplate.postForObject(
                 anyString(),
