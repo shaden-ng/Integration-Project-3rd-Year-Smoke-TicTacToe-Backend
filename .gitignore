@@ -41,3 +41,4 @@ out/
 /infrastructure/rabbitmq/
 /infrastructure/postgresql/
 /.claude/settings.local.json
+/tic-tac-toe-service/infrastructure/*

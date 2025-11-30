@@ -24,7 +24,7 @@ public class GameController {
 
     @PostMapping
     public ResponseEntity<GameDto> createGame(@RequestBody CreateGameDto createGameDto) {
-        final Game game = gameService.createGame(createGameDto.player1Id(), createGameDto.player2Id());
+        final Game game = gameService.createGameWithoutLobby(createGameDto.player1Id(), createGameDto.player2Id());
         final GameDto dto = GameDto.from(game);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }

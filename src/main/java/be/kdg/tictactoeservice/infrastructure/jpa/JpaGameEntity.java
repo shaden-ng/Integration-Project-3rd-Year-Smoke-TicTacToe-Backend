@@ -22,6 +22,9 @@ public class JpaGameEntity {
     @Column
     private UUID player2Id;
 
+    @Column
+    private UUID lobbyId;
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GameStatus gameStatus;
@@ -39,14 +42,15 @@ public class JpaGameEntity {
     @Column(nullable = false, length = 9)
     private String boardState;
 
-    public JpaGameEntity() {
+    public JpaGameEntity() {}
 
-    }
-    public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, GameStatus gameStatus,
-                         Symbol currentTurn, LocalDateTime startTime, String boardState) {
+    public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, UUID lobbyId,
+                         GameStatus gameStatus, Symbol currentTurn,
+                         LocalDateTime startTime, String boardState) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
+        this.lobbyId = lobbyId;
         this.gameStatus = gameStatus;
         this.currentTurn = currentTurn;
         this.startTime = startTime;
@@ -54,13 +58,13 @@ public class JpaGameEntity {
     }
 
     public static JpaGameEntity fromDomain(Game game) {
-
         String boardState = game.getGameBoard().encodeBoardState();
 
         JpaGameEntity entity = new JpaGameEntity(
                 game.getId(),
                 game.getPlayer1Id(),
-                game.getPlayer2Id() != null ? game.getPlayer2Id() : null,
+                game.getPlayer2Id(),
+                game.getLobbyId(),
                 game.getGameStatus(),
                 game.getCurrentTurn(),
                 game.getStartTime(),
@@ -68,7 +72,6 @@ public class JpaGameEntity {
         );
 
         entity.setEndTime(game.getEndTime());
-
         return entity;
     }
 
@@ -77,12 +80,13 @@ public class JpaGameEntity {
                 id,
                 player1Id,
                 player2Id,
+                lobbyId,
                 gameStatus,
                 currentTurn,
                 startTime,
                 endTime,
                 boardState
-                );
+        );
     }
 
 }

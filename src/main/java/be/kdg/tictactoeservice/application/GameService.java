@@ -32,11 +32,9 @@ public class GameService {
         this.aiPlayerServiceClient = aiPlayerServiceClient;
     }
 
-    public Game createGame(UUID player1Id, UUID player2Id) {
+    public Game createGameWithoutLobby(UUID player1Id, UUID player2Id) {
 
         Game game = new Game(player1Id, player2Id);
-
-        eventPublisher.publishGameStarted(game);
 
         logger.info("A tic-tac-toe game has started with id={}", game.getId());
 
@@ -44,6 +42,28 @@ public class GameService {
 
         return game;
     }
+
+    public Game createGame(UUID lobbyId, List<UUID> playerIds) {
+
+        if (lobbyId == null) {
+            throw new IllegalArgumentException("Lobby ID cannot be null");
+        }
+
+        if (playerIds.size() != 2) {
+            throw new IllegalArgumentException("Tic-Tac-Toe requires exactly 2 players");
+        }
+
+        Game game = new Game(playerIds.get(0), playerIds.get(1), lobbyId);
+
+        gameRepository.save(game);
+
+        eventPublisher.publishGameStarted(game, lobbyId);
+
+        logger.info("Created game {} for lobby {}", game.getId(), lobbyId);
+
+        return game;
+    }
+
 
     public Game makeMove(UUID gameId, UUID playerId, int row, int col) {
         Game game = gameRepository.findById(gameId)
@@ -53,7 +73,10 @@ public class GameService {
 
         gameRepository.save(game);
 
-        // TODO: publish event to RabbitMQ
+        if (game.getGameStatus() != GameStatus.IN_PROGRESS) {
+            eventPublisher.publishGameFinished(game);
+            logger.info("Game {} finished with result: {}", gameId, game.getGameStatus().name());
+        }
 
         return game;
     }

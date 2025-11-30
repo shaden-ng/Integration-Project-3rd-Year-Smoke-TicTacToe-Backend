@@ -12,6 +12,7 @@ import java.util.UUID;
 public class Game {
 
     private UUID id;
+    private UUID lobbyId;
     private GameBoard gameBoard;
     private GameStatus gameStatus;
     private int maxMove; // take gameboard.size * 2
@@ -32,17 +33,31 @@ public class Game {
         this.id = UUID.randomUUID();
         this.player1Id = player1Id;
         this.player2Id = player2Id;
+        this.lobbyId = null;
         this.gameBoard = new GameBoard();
         this.gameStatus = GameStatus.IN_PROGRESS;
         this.currentTurn = Symbol.X;
         this.startTime = LocalDateTime.now();
     }
 
-    public Game(UUID id, UUID player1Id, UUID player2Id, GameStatus gameStatus,
+    public Game(UUID player1Id, UUID player2Id, UUID lobbyId) {
+        this.id = UUID.randomUUID();
+        this.player1Id = player1Id;
+        this.player2Id = player2Id;
+        this.lobbyId = lobbyId;
+        this.gameBoard = new GameBoard();
+        this.gameStatus = GameStatus.IN_PROGRESS;
+        this.currentTurn = Symbol.X;
+        this.startTime = LocalDateTime.now();
+        this.endTime = null;
+    }
+
+    public Game(UUID id, UUID player1Id, UUID player2Id,UUID lobbyId, GameStatus gameStatus,
          Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
+        this.lobbyId = lobbyId;
         this.gameStatus = gameStatus;
         this.currentTurn = currentTurn;
         this.startTime = startTime;
@@ -110,6 +125,14 @@ public class Game {
             return Symbol.O;
         }
         throw new PlayerNotInGameException();
+    }
+
+    public UUID getWinnerId() {
+        return switch (gameStatus) {
+            case FIRST_PLAYER_WIN -> player1Id;
+            case SECOND_PLAYER_WIN -> player2Id;
+            default -> null;  // Draw or in progress
+        };
     }
 
 }
