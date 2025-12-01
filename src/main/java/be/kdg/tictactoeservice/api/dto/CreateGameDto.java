@@ -16,3 +16,4 @@ public record CreateGameDto(
         }
     }
 }
+//TODO might delete this since games should be created from platform?
