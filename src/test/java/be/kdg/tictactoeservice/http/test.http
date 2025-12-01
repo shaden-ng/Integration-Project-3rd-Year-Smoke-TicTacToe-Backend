@@ -29,23 +29,17 @@ Accept: application/json
 GET http://localhost:8080/api/games/{{gameId}}
 
 ### Play a game by placing a symbol on a square
-POST http://localhost:8080/api/games/7ad2afd4-eb55-4aec-966c-ee88be4dfa8d/moves
+POST http://localhost:8080/api/games/{{gameId}}/moves
 Content-Type: application/json
 Accept: application/json
 
 {
-  "playerId": "11111111-1111-1111-1111-111111111111",
-  "row": 2,
-  "column": 2
+  "playerId": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f72e",
+  "row": 0,
+  "column": 0
 }
 
 ### Let ai make a move
-POST http://localhost:8080/api/games/9b306076-7efe-4d23-bc05-5bd1d55ba979/ai-move
-
-
-
-
-
-
+POST http://localhost:8080/api/games/{{gameId}}/ai-move
 
 

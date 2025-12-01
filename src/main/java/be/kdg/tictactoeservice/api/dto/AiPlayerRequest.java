@@ -3,16 +3,17 @@ package be.kdg.tictactoeservice.api.dto;
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameBoard;
 import be.kdg.tictactoeservice.domain.Symbol;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public record AiPlayerRequest(
-        String gameId,
-        String gameName,
+        @JsonProperty("game_id") String gameId,
+        @JsonProperty("game_name") String gameName,
         List<List<String>> board,
-        String currentPlayer,
-        String aiPlayer
+        @JsonProperty("current_player") String currentPlayer,
+        @JsonProperty("ai_player") String aiPlayer
 ) {
     public static AiPlayerRequest fromGame(Game game, Symbol aiSymbol) {
         List<List<String>> board = convertBoardToList(game.getGameBoard());
