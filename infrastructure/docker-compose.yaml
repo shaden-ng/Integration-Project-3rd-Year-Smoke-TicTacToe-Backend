@@ -39,32 +39,17 @@ services:
       POSTGRES_DB: 'postgres'
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - '5444:5432' # change from 5443
+      - '5444:5432'
     networks:
       - backend
     volumes:
       - ./postgresql/data:/var/lib/postgresql
       - ./init-scripts/sql:/docker-entrypoint-initdb.d/
 
-  app_rabbitmq:
-    image: rabbitmq:3.13.7-management-alpine
-    environment:
-      RABBITMQ_DEFAULT_USER: 'user'
-      RABBITMQ_DEFAULT_PASS: 'password'
-    ports:
-      - "5673:5672" #AMQP changed from 5672
-      - "15673:15672" #MGMT changed from 15672
-    networks:
-      - backend
-    volumes:
-      - ./rabbitmq/data/:/var/lib/rabbitmq/
-      - ./rabbitmq/log/:/var/log/rabbitmq/
-
 networks:
   kc:
     name: kc-network
-    driver: bridge
+    external: true  # Only this line
   backend:
     name: back-network
-    driver: bridge
-
+    external: true  # Only this line

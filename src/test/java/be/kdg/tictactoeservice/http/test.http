@@ -39,6 +39,17 @@ Accept: application/json
   "column": 0
 }
 
+### Play a game received from the platform by placing a symbol on a square
+POST http://localhost:8080/api/games/76d2928c-0c39-41cf-ae51-7b2a8fc8df49/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "playerId": "11111111-1111-1111-1111-111111111111",
+  "row": 2,
+  "column": 2
+}
+
 ### Let ai make a move
 POST http://localhost:8080/api/games/{{gameId}}/ai-move
 
