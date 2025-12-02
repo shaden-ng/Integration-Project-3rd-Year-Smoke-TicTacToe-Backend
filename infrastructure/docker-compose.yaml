@@ -39,7 +39,7 @@ services:
       POSTGRES_DB: 'postgres'
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - '5443:5432'
+      - '5444:5432' # change from 5443
     networks:
       - backend
     volumes:
@@ -52,8 +52,8 @@ services:
       RABBITMQ_DEFAULT_USER: 'user'
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
-      - "5672:5672" #AMQP
-      - "15672:15672" #MGMT
+      - "5673:5672" #AMQP changed from 5672
+      - "15673:15672" #MGMT changed from 15672
     networks:
       - backend
     volumes:

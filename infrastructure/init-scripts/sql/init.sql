@@ -1,2 +1,2 @@
 create schema tictactoe;
-create schema gameplatform;
+-- create schema gameplatform;
