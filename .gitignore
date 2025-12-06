@@ -42,3 +42,4 @@ out/
 /infrastructure/postgresql/
 /.claude/settings.local.json
 /tic-tac-toe-service/infrastructure/*
+/.env

@@ -5,6 +5,15 @@ stages:
 
 variables:
   GRADLE_IMAGE_NAME: gradle:8.14.3-jdk-alpine
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres?currentSchema=tictactoe
+  SPRING_DATASOURCE_USERNAME: user
+  SPRING_DATASOURCE_PASSWORD: password
+  SPRING_RABBITMQ_HOST: localhost
+  SPRING_RABBITMQ_PORT: 5672
+  SPRING_RABBITMQ_USERNAME: user
+  SPRING_RABBITMQ_PASSWORD: password
+  AI_SERVICE_URL: http://localhost:3333
+  GAME_ID: 550e8400-e29b-41d4-a716-446655440000
 
 compile-job:
   stage: compile
