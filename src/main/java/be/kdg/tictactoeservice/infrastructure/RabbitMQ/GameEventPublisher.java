@@ -78,7 +78,11 @@ public class GameEventPublisher {
                 BigDecimal.valueOf(100),
                 "http://localhost:8080",
                 2,
-                2
+                2,
+                "https://m.media-amazon.com/images/I/81t1JR00lDL.png",
+                new String[]{"https://play-lh.googleusercontent.com/pIA_lXlHoV1DmyPNDtF3Ncz7ARDk7vf9WYPrLwufJkppkWs-eixQ1T14qIXsrH-M8Po"}
+                //new String[]{"https://media1.tenor.com/m/Dd4iEO6OKPYAAAAd/toji-jjk.gif","https://play-lh.googleusercontent.com/pIA_lXlHoV1DmyPNDtF3Ncz7ARDk7vf9WYPrLwufJkppkWs-eixQ1T14qIXsrH-M8Po","https://www.reddit.com/media?url=https%3A%2F%2Fpreview.redd.it%2Fpost-toji-memes-v0-gqkdeaipyw4e1.jpg%3Fwidth%3D1080%26crop%3Dsmart%26auto%3Dwebp%26s%3D662ecc7213b02ad420bbaf6810ebd6653c817547","https://www.reddit.com/media?url=https%3A%2F%2Fpreview.redd.it%2Fi-turned-luffy-in-the-chopper-crying-meme-v0-vbo3mrx8qcee1.png%3Fwidth%3D640%26crop%3Dsmart%26auto%3Dwebp%26s%3De05b86c2e8b68fe5b0e9210da7ed8a85f19cb8b5","https://i.ytimg.com/vi/66vaPJZnyck/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLBmt8t2VISrNUmpm2dtjAhPXLg6rg"}
+
         );
 
         logger.info("Publishing GameRegistered event for Tic-Tac-Toe (id={})", tttGameId);
