@@ -43,7 +43,7 @@ public class GameService {
         return game;
     }
 
-    public Game createGame(UUID lobbyId, List<UUID> playerIds) {
+    public Game createGame(UUID lobbyId, List<UUID> playerIds, List<String> playerNames) {
 
         if (lobbyId == null) {
             throw new IllegalArgumentException("Lobby ID cannot be null");
@@ -53,7 +53,18 @@ public class GameService {
             throw new IllegalArgumentException("Tic-Tac-Toe requires exactly 2 players");
         }
 
-        Game game = new Game(playerIds.get(0), playerIds.get(1), lobbyId);
+        if (playerNames == null || playerNames.size() != 2) {
+            throw new IllegalArgumentException("Player names are required for both players");
+        }
+
+        Game game = new Game(
+                playerIds.get(0),
+                playerIds.get(1),
+                lobbyId,
+                playerNames.get(0),
+                playerNames.get(1)
+
+        );
 
         gameRepository.save(game);
 

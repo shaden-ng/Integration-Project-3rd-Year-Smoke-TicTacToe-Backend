@@ -17,7 +17,9 @@ public class Game {
     private GameStatus gameStatus;
     private int maxMove; // take gameboard.size * 2
     private UUID player1Id;
-    private UUID player2Id;
+    private UUID player2Id;// should be a player object
+    private String player1Name;
+    private String player2Name;
     private Symbol currentTurn;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -40,7 +42,7 @@ public class Game {
         this.startTime = LocalDateTime.now();
     }
 
-    public Game(UUID player1Id, UUID player2Id, UUID lobbyId) {
+    public Game(UUID player1Id, UUID player2Id, UUID lobbyId, String player1Name, String player2Name) {
         this.id = UUID.randomUUID();
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -49,15 +51,19 @@ public class Game {
         this.gameStatus = GameStatus.IN_PROGRESS;
         this.currentTurn = Symbol.X;
         this.startTime = LocalDateTime.now();
+        this.player1Name = player1Name;
+        this.player2Name = player2Name;
         this.endTime = null;
     }
 
-    public Game(UUID id, UUID player1Id, UUID player2Id,UUID lobbyId, GameStatus gameStatus,
-         Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState) {
+    public Game(UUID id, UUID player1Id, UUID player2Id, UUID lobbyId, String player1Name, String player2Name,
+         GameStatus gameStatus, Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
         this.lobbyId = lobbyId;
+        this.player1Name = player1Name;
+        this.player2Name = player2Name;
         this.gameStatus = gameStatus;
         this.currentTurn = currentTurn;
         this.startTime = startTime;
