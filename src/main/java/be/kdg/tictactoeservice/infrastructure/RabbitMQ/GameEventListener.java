@@ -27,7 +27,8 @@ public class GameEventListener {
 
             gameService.createGame(
                     event.lobbyId(),
-                    event.playerIds()
+                    event.playerIds(),
+                    event.playerNames()
             );
         } catch (Exception e) {
             logger.error("Failed to create game for lobby {}: {}",

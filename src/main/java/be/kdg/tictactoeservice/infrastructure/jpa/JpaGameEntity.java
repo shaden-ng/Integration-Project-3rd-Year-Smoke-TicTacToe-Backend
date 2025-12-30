@@ -25,6 +25,12 @@ public class JpaGameEntity {
     @Column
     private UUID lobbyId;
 
+    @Column
+    private String player1Name;
+
+    @Column
+    private String player2Name;
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GameStatus gameStatus;
@@ -45,12 +51,15 @@ public class JpaGameEntity {
     public JpaGameEntity() {}
 
     public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, UUID lobbyId,
+                         String player1Name, String player2Name,
                          GameStatus gameStatus, Symbol currentTurn,
                          LocalDateTime startTime, String boardState) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
         this.lobbyId = lobbyId;
+        this.player1Name = player1Name;
+        this.player2Name = player2Name;
         this.gameStatus = gameStatus;
         this.currentTurn = currentTurn;
         this.startTime = startTime;
@@ -65,6 +74,8 @@ public class JpaGameEntity {
                 game.getPlayer1Id(),
                 game.getPlayer2Id(),
                 game.getLobbyId(),
+                game.getPlayer1Name(),
+                game.getPlayer2Name(),
                 game.getGameStatus(),
                 game.getCurrentTurn(),
                 game.getStartTime(),
@@ -81,6 +92,8 @@ public class JpaGameEntity {
                 player1Id,
                 player2Id,
                 lobbyId,
+                player1Name,
+                player2Name,
                 gameStatus,
                 currentTurn,
                 startTime,
