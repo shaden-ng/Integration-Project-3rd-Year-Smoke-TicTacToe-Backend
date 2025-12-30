@@ -30,7 +30,7 @@ public class TestContainerConfig {
     }
 
     @Bean
-    @ServiceConnection
+    @Primary
     public AiPlayerServiceClient aiPlayerServiceClient() {
         return Mockito.mock(AiPlayerServiceClient.class);
     }
