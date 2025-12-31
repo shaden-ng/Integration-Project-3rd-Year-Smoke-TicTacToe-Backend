@@ -76,7 +76,7 @@ public class GameEventPublisher {
                 "Tic-Tac-Toe",
                 "Classic 3x3 Tic-Tac-Toe game",
                 BigDecimal.valueOf(100),
-                "http://localhost:8080",
+                "http://localhost:1574",
                 2,
                 2,
                 "https://m.media-amazon.com/images/I/81t1JR00lDL.png",

@@ -30,10 +30,9 @@ class AiPlayerServiceClientTest {
     private AiPlayerServiceClient aiPlayerServiceClient;
 
     private static final String AI_SERVICE_URL = "http://test-ai-service";
-
     @BeforeEach
     void setUp() {
-        aiPlayerServiceClient = new AiPlayerServiceClient(restTemplate, AI_SERVICE_URL);
+        aiPlayerServiceClient = new AiPlayerServiceClient(restTemplate, AI_SERVICE_URL,"vb5xQf945GMGsvoof2LFlEgdYSCP7DemCE1E02lunMs");
     }
 
     @Test

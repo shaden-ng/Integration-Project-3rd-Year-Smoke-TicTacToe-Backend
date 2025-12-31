@@ -1,10 +1,14 @@
+
+@token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3NjcxMzQ0OTgsImlhdCI6MTc2NzEzNDE5OCwiYXV0aF90aW1lIjoxNzY3MTI5MjgwLCJqdGkiOiJvbnJ0YWM6NDA0ZmUzZmMtNDk4Zi1jZDAyLTkwMmUtNTZmMTY3OTJiODUzIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIxYTc1NmM3ZS1hNDA0LTRiNTktYTA3Yi1jMjkxZDljNThjM2YiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJ0aWN0YWN0b2UiLCJzaWQiOiJlOGU1MTNkOS04NmExLTRiNDgtOWY3NC03MDFiOTdmMGY4YzMiLCJhY3IiOiIwIiwiYWxsb3dlZC1vcmlnaW5zIjpbImh0dHA6Ly9sb2NhbGhvc3Q6NTE3NCJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1zbW9rZSIsIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5hbWUiOiJhZG1pbiBhZG1pbiIsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwiZ2l2ZW5fbmFtZSI6ImFkbWluIiwiZmFtaWx5X25hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5Aa2RnLmJlIn0.JwjAK5foc8NfaF1Rv7c881AtTvG8GmRG19iwC_Uq9Bi8mWJUfvTiGv0i3Nw5vDuw7BFrhgIlQIwbUHUzuxWck8yMfvPGS2VsbokVCY3k1FpQeW95n-1TmlGiW-JVq1FXBi1aX-T6mYDnBWJynHvt63g6d31hqRikCFpmKsmZ7uACHgNEuNVXrEk93ZlTM1u8FNiqqiVY5QoRaQEN8LoaM9htAax12lRr6H5ySamDo70n-XSm7L0_Q5YjcKYMEBkftQz79WXVWifR4BcX565Rzq-Q9CofPn6RAcddL7Lu_nBqLsCNh0h1XC2fOgHcAgLYS-3pAjMG_mPNZR4JPuc-9Q
+
 ### Create a game with one player
-POST http://localhost:8080/api/games
+POST http://localhost:8081/api/games
 Content-Type: application/json
+Authorization: Bearer {{token}}
 Accept: application/json
 
 {
-    "player1Id": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f71e"
+    "player1Id": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f71d"
 }
 
 > {%
@@ -12,9 +16,9 @@ Accept: application/json
 %}
 
 ### Create a game with two players
-POST http://localhost:8080/api/games
+POST http://localhost:8081/api/games
 Content-Type: application/json
-Accept: application/json
+Authorization: Bearer {{token}}
 
 {
   "player1Id": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f72e" ,
@@ -26,10 +30,10 @@ Accept: application/json
 %}
 
 ### Get a created game
-GET http://localhost:8080/api/games/{{gameId}}
+GET http://localhost:8081/api/games/{{gameId}}
 
 ### Play a game by placing a symbol on a square
-POST http://localhost:8080/api/games/{{gameId}}/moves
+POST http://localhost:8081/api/games/{{gameId}}/moves
 Content-Type: application/json
 Accept: application/json
 
@@ -40,8 +44,9 @@ Accept: application/json
 }
 
 ### Play a game received from the platform by placing a symbol on a square
-POST http://localhost:8080/api/games/76d2928c-0c39-41cf-ae51-7b2a8fc8df49/moves
+POST http://localhost:8081/api/games/76d2928c-0c39-41cf-ae51-7b2a8fc8df49/moves
 Content-Type: application/json
+Authorization: Bearer {{token}}
 Accept: application/json
 
 {
@@ -51,6 +56,11 @@ Accept: application/json
 }
 
 ### Let ai make a move
-POST http://localhost:8080/api/games/{{gameId}}/ai-move
+POST http://localhost:8081/api/games/{{gameId}}/ai-move
+Authorization: Bearer {{token}}
+{
+
+}
+
 
 
