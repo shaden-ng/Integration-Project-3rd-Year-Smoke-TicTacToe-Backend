@@ -22,10 +22,12 @@ public class GameEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
     private final UUID tttGameId;
+    private final String tttFrontendUrl;
 
-    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID tttGameId) {
+    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID tttGameId, @Value("${game.frontend.url}") String tttFrontendUrl ) {
         this.rabbitTemplate = rabbitTemplate;
         this.tttGameId = tttGameId;
+        this.tttFrontendUrl = tttFrontendUrl;
     }
 
     public void publishGameStarted(Game game,UUID lobbyId) {
@@ -76,7 +78,7 @@ public class GameEventPublisher {
                 "Tic-Tac-Toe",
                 "Classic 3x3 Tic-Tac-Toe game",
                 BigDecimal.valueOf(100),
-                "http://localhost:1574",
+                tttFrontendUrl,
                 2,
                 2,
                 "https://m.media-amazon.com/images/I/81t1JR00lDL.png",

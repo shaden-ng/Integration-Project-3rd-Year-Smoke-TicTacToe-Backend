@@ -16,6 +16,8 @@ variables:
   GAME_ID: 550e8400-e29b-41d4-a716-446655440000
   SPRING_SECURITY_OAUTH2_SET_URI: http://localhost:8180/realms/smoke/protocol/openid-connect/certs
   SPRING_SECURITY_OAUTH2_ISSUER_URI: http://localhost:8180/realms/smoke
+  GAME_FRONTEND_URL: http://localhost:1574
+  SMOKE_FRONTEND_URL: http://localhost:1573
 
 compile-job:
   stage: compile
