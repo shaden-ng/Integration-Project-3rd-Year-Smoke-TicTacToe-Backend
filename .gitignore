@@ -40,6 +40,5 @@ out/
 /infrastructure/idp_mysql_data/
 /infrastructure/rabbitmq/
 /infrastructure/postgresql/
-/.claude/settings.local.json
 /tic-tac-toe-service/infrastructure/*
 /.env
