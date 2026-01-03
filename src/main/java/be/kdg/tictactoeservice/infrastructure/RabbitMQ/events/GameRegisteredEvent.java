@@ -1,21 +1,30 @@
 package be.kdg.tictactoeservice.infrastructure.RabbitMQ.events;
 
+import be.kdg.tictactoeservice.api.dto.GameAchievementDto;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public record GameRegisteredEvent(
-    UUID eventId,
-    LocalDateTime timestamp,
-    UUID catalogGameId,
-    String gameName,
-    String gameDescription,
-    BigDecimal price,
-    String gameServiceUrl,
-    int minPlayers,
-    int maxPlayers,
-    String displayImage,
-    String[] screenshots
+        UUID eventId,
+        LocalDateTime timestamp,
+        UUID catalogGameId,
+        String gameName,
+        String gameDescription,
+        BigDecimal price,
+        String gameServiceUrl,
+        int minPlayers,
+        int maxPlayers,
+        String bannerImage,
+        String displayImage,
+        String[] screenshots,
+        String[] requirements,
+        String[] features,
+        String developer,
+        LocalDateTime releaseDate,
+        List<GameAchievementDto> achievements
 ) implements GameEvent {
 
     @Override
