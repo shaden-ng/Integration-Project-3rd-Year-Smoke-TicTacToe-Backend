@@ -1,6 +1,5 @@
 package be.kdg.tictactoeservice.config;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -20,14 +19,6 @@ import java.util.List;
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
-
-    private final String tttFrontendUrl;
-    private final String smokeFrontendUrl;
-
-    public SecurityConfig(@Value("${game.frontend.url}") String tttFrontendUrl,@Value("${smoke.frontend.url}") String smokeFrontendUrl) {
-        this.tttFrontendUrl = tttFrontendUrl;
-        this.smokeFrontendUrl = smokeFrontendUrl;
-    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -49,8 +40,8 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(Arrays.asList(
-                smokeFrontendUrl,
-                tttFrontendUrl
+                "http://localhost:5173",
+                "http://localhost:5174"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
