@@ -96,6 +96,12 @@ public class GameEventPublisher {
                 LocalDateTime.of(2024, 10, 1, 0, 0),
                 List.of(
                         new GameAchievementDto(
+                                "Three of a kind!",
+                                "Win three consecutively Tic-Tac-Toe games",
+                                "https://png.pngtree.com/thumb_back/fh260/background/20240810/pngtree-three-of-kind-with-three-of-aces-king-and-queen-in-image_16127527.jpg",
+                                100
+                        ),
+                        new GameAchievementDto(
                                 "First Victory",
                                 "Win your first Tic-Tac-Toe game",
                                 "https://example.com/icons/first-win.png",
