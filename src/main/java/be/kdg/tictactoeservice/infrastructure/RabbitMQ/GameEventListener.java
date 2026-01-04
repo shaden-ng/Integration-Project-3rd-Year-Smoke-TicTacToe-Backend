@@ -6,6 +6,7 @@ import be.kdg.tictactoeservice.infrastructure.RabbitMQ.events.StartGameRequestEv
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,15 +14,21 @@ public class GameEventListener {
     private static final Logger logger = LoggerFactory.getLogger(GameEventListener.class);
 
     private final GameService gameService;
+    private final String gameId;
 
-    public GameEventListener(GameService gameService) {
+    public GameEventListener(GameService gameService,@Value("${game.id}") String gameId) {
         this.gameService = gameService;
+        this.gameId = gameId;
     }
 
     @RabbitListener(queues = RabbitMQTopology.START_GAME_REQUEST_QUEUE)
     public void handleStartGameRequest(StartGameRequestEvent event) {
         logger.info("Received StartGameRequest for lobby {} with {} players",
                 event.lobbyId(), event.playerIds().size());
+
+        if(!event.catalogGameId().toString().equals(gameId)){
+            return;
+        }
 
         try {
 
