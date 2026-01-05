@@ -22,7 +22,6 @@ public class GameController {
         this.gameService = gameService;
     }
 
-    // TODO Deprecated method (delete soon)
     @PostMapping
     public ResponseEntity<GameDto> createGame(@RequestBody CreateGameDto createGameDto) {
         final Game game = gameService.createGameWithoutLobby(createGameDto.player1Id(), createGameDto.player2Id());

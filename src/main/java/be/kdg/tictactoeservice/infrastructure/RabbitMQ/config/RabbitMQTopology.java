@@ -21,7 +21,6 @@ public class RabbitMQTopology {
         return new TopicExchange(EXCHANGE_NAME);
     }
 
-    //TODO for others: you need to restart/delete RabbitMQ in http://localhost:15672/#/queues in Docker since this queue is durable, RabbitMQ will not restart after restarting service fyi
     @Bean
     Queue startGameRequestQueue() {
         return QueueBuilder.durable(START_GAME_REQUEST_QUEUE).build();
