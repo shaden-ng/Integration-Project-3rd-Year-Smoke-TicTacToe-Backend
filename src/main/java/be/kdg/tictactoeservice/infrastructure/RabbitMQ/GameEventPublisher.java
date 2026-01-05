@@ -94,30 +94,43 @@ public class GameEventPublisher {
                 },
                 "TtT Inc.",
                 LocalDateTime.of(2024, 10, 1, 0, 0),
+                false,
                 List.of(
                         new GameAchievementDto(
                                 "Three of a kind!",
                                 "Win three consecutively Tic-Tac-Toe games",
                                 "https://png.pngtree.com/thumb_back/fh260/background/20240810/pngtree-three-of-kind-with-three-of-aces-king-and-queen-in-image_16127527.jpg",
-                                100
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 3}",
+                                true
                         ),
                         new GameAchievementDto(
                                 "First Victory",
                                 "Win your first Tic-Tac-Toe game",
                                 "https://example.com/icons/first-win.png",
-                                100
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 1}",
+                                true
                         ),
                         new GameAchievementDto(
                                 "Tic-Tac-Toe Master",
                                 "Win 10 Tic-Tac-Toe games",
                                 "https://example.com/icons/master.png",
-                                500
+                                500,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 10}",
+                                true
                         ),
                         new GameAchievementDto(
                                 "Perfect Game",
                                 "Win without your opponent scoring",
                                 "https://example.com/icons/perfect.png",
-                                250
+                                250,
+                                "CUSTOM_PATTERN",
+                                "{\"pattern\": \"perfect_game\"}",
+                                false
                         )
                 )
         );
