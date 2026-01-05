@@ -1,5 +1,5 @@
 ### Play a game by placing a symbol on a square
-POST http://localhost:8080/api/games/19cf90b8-50fc-4ad5-b73f-f43562fcc007/moves
+POST http://localhost:8081/api/games/19cf90b8-50fc-4ad5-b73f-f43562fcc007/moves
 Content-Type: application/json
 Accept: application/json
 
