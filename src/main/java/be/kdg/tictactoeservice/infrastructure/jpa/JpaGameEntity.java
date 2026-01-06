@@ -2,6 +2,7 @@ package be.kdg.tictactoeservice.infrastructure.jpa;
 
 import be.kdg.tictactoeservice.domain.Game;
 import be.kdg.tictactoeservice.domain.GameStatus;
+import be.kdg.tictactoeservice.domain.PlayerType;
 import be.kdg.tictactoeservice.domain.Symbol;
 import jakarta.persistence.*;
 import lombok.Setter;
@@ -31,6 +32,12 @@ public class JpaGameEntity {
     @Column
     private String player2Name;
 
+    @Enumerated(EnumType.STRING)
+    private PlayerType playerType1;
+
+    @Enumerated(EnumType.STRING)
+    private PlayerType playerType2;
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GameStatus gameStatus;
@@ -53,7 +60,7 @@ public class JpaGameEntity {
     public JpaGameEntity(UUID id, UUID player1Id, UUID player2Id, UUID lobbyId,
                          String player1Name, String player2Name,
                          GameStatus gameStatus, Symbol currentTurn,
-                         LocalDateTime startTime, String boardState) {
+                         LocalDateTime startTime, String boardState, PlayerType playerType1, PlayerType playerType2) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -64,6 +71,8 @@ public class JpaGameEntity {
         this.currentTurn = currentTurn;
         this.startTime = startTime;
         this.boardState = boardState;
+        this.playerType1 = playerType1;
+        this.playerType2 = playerType2;
     }
 
     public static JpaGameEntity fromDomain(Game game) {
@@ -79,7 +88,9 @@ public class JpaGameEntity {
                 game.getGameStatus(),
                 game.getCurrentTurn(),
                 game.getStartTime(),
-                boardState
+                boardState,
+                game.getPlayer1Type(),
+                game.getPlayer2Type()
         );
 
         entity.setEndTime(game.getEndTime());
@@ -98,7 +109,9 @@ public class JpaGameEntity {
                 currentTurn,
                 startTime,
                 endTime,
-                boardState
+                boardState,
+                playerType1,
+                playerType2
         );
     }
 

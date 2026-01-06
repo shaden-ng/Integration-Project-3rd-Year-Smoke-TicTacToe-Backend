@@ -2,10 +2,7 @@ package be.kdg.tictactoeservice.application;
 
 import be.kdg.tictactoeservice.api.dto.AiPlayerRequest;
 import be.kdg.tictactoeservice.api.dto.AiPlayerResponse;
-import be.kdg.tictactoeservice.domain.Game;
-import be.kdg.tictactoeservice.domain.GameRepository;
-import be.kdg.tictactoeservice.domain.Symbol;
-import be.kdg.tictactoeservice.domain.GameStatus;
+import be.kdg.tictactoeservice.domain.*;
 import be.kdg.tictactoeservice.domain.exceptions.GameNotFoundException;
 import be.kdg.tictactoeservice.infrastructure.RabbitMQ.GameEventPublisher;
 import org.slf4j.Logger;
@@ -43,7 +40,7 @@ public class GameService {
         return game;
     }
 
-    public Game createGame(UUID lobbyId, List<UUID> playerIds, List<String> playerNames) {
+    public void createGame(UUID lobbyId, List<UUID> playerIds, List<String> playerNames, List<PlayerType> playerTypes) {
 
         if (lobbyId == null) {
             throw new IllegalArgumentException("Lobby ID cannot be null");
@@ -62,8 +59,9 @@ public class GameService {
                 playerIds.get(1),
                 lobbyId,
                 playerNames.get(0),
-                playerNames.get(1)
-
+                playerNames.get(1),
+                playerTypes.get(0),
+                playerTypes.get(1)
         );
 
         gameRepository.save(game);
@@ -72,7 +70,6 @@ public class GameService {
 
         logger.info("Created game {} for lobby {}", game.getId(), lobbyId);
 
-        return game;
     }
 
 

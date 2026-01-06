@@ -20,6 +20,8 @@ public class Game {
     private UUID player2Id;// should be a player object
     private String player1Name;
     private String player2Name;
+    private PlayerType player1Type;
+    private PlayerType player2Type;
     private Symbol currentTurn;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -42,7 +44,7 @@ public class Game {
         this.startTime = LocalDateTime.now();
     }
 
-    public Game(UUID player1Id, UUID player2Id, UUID lobbyId, String player1Name, String player2Name) {
+    public Game(UUID player1Id, UUID player2Id, UUID lobbyId, String player1Name, String player2Name, PlayerType player1Type,  PlayerType player2Type) {
         this.id = UUID.randomUUID();
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -53,11 +55,13 @@ public class Game {
         this.startTime = LocalDateTime.now();
         this.player1Name = player1Name;
         this.player2Name = player2Name;
+        this.player1Type = player1Type;
+        this.player2Type = player2Type;
         this.endTime = null;
     }
 
     public Game(UUID id, UUID player1Id, UUID player2Id, UUID lobbyId, String player1Name, String player2Name,
-         GameStatus gameStatus, Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState) {
+         GameStatus gameStatus, Symbol currentTurn, LocalDateTime startTime, LocalDateTime endTime, String boardState, PlayerType player1Type, PlayerType player2Type) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -70,6 +74,8 @@ public class Game {
         this.endTime = endTime;
         this.gameBoard = new GameBoard();
         this.gameBoard.decodeBoardState(boardState);
+        this.player1Type = player1Type;
+        this.player2Type = player2Type;
     }
 
     public boolean canPlay() {
