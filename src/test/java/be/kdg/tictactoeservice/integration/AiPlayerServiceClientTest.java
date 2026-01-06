@@ -14,6 +14,7 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -93,7 +94,7 @@ class AiPlayerServiceClientTest {
 
         // Then
         HttpEntity<?> capturedEntity = entityCaptor.getValue();
-        assertThat(capturedEntity.getHeaders().getContentType().toString())
+        assertThat(Objects.requireNonNull(capturedEntity.getHeaders().getContentType()).toString())
                 .contains("application/json");
     }
 
