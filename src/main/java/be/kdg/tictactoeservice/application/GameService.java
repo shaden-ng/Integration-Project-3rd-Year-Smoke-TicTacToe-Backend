@@ -126,6 +126,11 @@ public class GameService {
         game.play(aiPlayerId, aiResponse.row(), aiResponse.col());
         gameRepository.save(game);
 
+        if (game.getGameStatus() != GameStatus.IN_PROGRESS) {
+            eventPublisher.publishGameFinished(game);
+            logger.info("Game vs AI {} finished with result: {}", gameId, game.getGameStatus().name());
+        }
+
         return game;
     }
 }
